@@ -3,176 +3,182 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sprint 2 · Ubuntu</title>
+    <title>Sprint 2 · Sistemes Informàtics</title>
     <link rel="stylesheet" href="../css/estils.css">
 </head>
 
 <body>
 
-<header>
-    <h1>Sprint 2 · Ubuntu</h1>
-    <p>Particions, sistemes de fitxers i còpies de seguretat</p>
+<header class="hero">
+    <div class="contenidor">
+        <nav class="hero-nav">
+            <a href="../index.html">Inici</a>
+            <a href="../windows.html">Windows</a>
+            <a href="../sprint1/index.html">Sprint 1</a>
+            <a href="index.html">Sprint 2</a>
+        </nav>
+
+        <h1 class="hero-titol">Sprint 2 · Ubuntu</h1>
+        <p class="subtitol">
+            Particions, recuperació de fitxers i còpies de seguretat
+        </p>
+    </div>
 </header>
 
-<nav>
-    <h2>Índex</h2>
-    <ul>
-        <li><a href="#recuperacio">1. Recuperació de fitxers</a></li>
-        <li><a href="#radiologia">2. El disc de radiologia</a></li>
-        <li><a href="#copies">3. Còpies de seguretat i automatització</a></li>
-    </ul>
-</nav>
+<main class="contenidor">
 
-<main>
+    <section class="panell">
+        <h2>Índex d'apartats</h2>
 
-    <section id="recuperacio">
+        <table class="taula-apartats">
+            <thead>
+                <tr>
+                    <th>Apartat</th>
+                    <th>Contingut</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td><a href="#recuperacio">
+                        Recuperació de fitxers
+                    </a></td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td><a href="#particions">
+                        Particions · El disc de radiologia
+                    </a></td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td><a href="#copies">
+                        Còpies de seguretat i automatització
+                    </a></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- APARTAT 1 -->
+    <section id="recuperacio" class="panell apartat">
         <h2>1. Recuperació de fitxers després d'un formateig</h2>
 
-        <h3>Resum · Els tres nivells de formateig</h3>
+        <p>
+            Pràctica de recuperació de fitxers després d'un
+            formateig d'alt i baix nivell amb PhotoRec.
+        </p>
+
+        <h3>Els tres nivells de formateig</h3>
 
         <h3>Preparació del disc i dels fitxers originals</h3>
-        <figure>
-            <img src="img/recuperacio/captura1.png"
-                 alt="Hashes dels fitxers originals">
-            <figcaption>Captura 1 · Fitxers originals</figcaption>
-        </figure>
+        <img src="../img/recuperacio/captura1.png"
+             alt="Preparació del disc i dels fitxers originals"
+             loading="lazy">
 
         <h3>Formateig d'alt nivell</h3>
-        <figure>
-            <img src="img/recuperacio/captura2.png"
-                 alt="Disc després del formateig">
-            <figcaption>Captura 2 · Disc després del formateig</figcaption>
-        </figure>
+        <img src="../img/recuperacio/captura2.png"
+             alt="Formateig d'alt nivell" loading="lazy">
 
-        <h3>Recuperació de fitxers amb photorec</h3>
-        <figure>
-            <img src="img/recuperacio/captura3.png"
-                 alt="Hashes dels fitxers recuperats">
-            <figcaption>Captura 3 · Fitxers recuperats</figcaption>
-        </figure>
+        <h3>Recuperació de fitxers amb PhotoRec</h3>
+        <img src="../img/recuperacio/captura3.png"
+             alt="Recuperació de fitxers amb PhotoRec"
+             loading="lazy">
 
-        <figure>
-            <img src="img/recuperacio/captura4.png"
-                 alt="Frase trobada dins del disc">
-            <figcaption>Captura 4 · Frase recuperada</figcaption>
-        </figure>
+        <h3>Comprovació dels fitxers recuperats</h3>
+        <img src="../img/recuperacio/captura4.png"
+             alt="Fitxers recuperats" loading="lazy">
 
         <h3>Formateig de baix nivell</h3>
-        <figure>
-            <img src="img/recuperacio/captura5.png"
-                 alt="Disc esborrat amb zeros">
-            <figcaption>Captura 5 · Disc esborrat</figcaption>
-        </figure>
+        <img src="../img/recuperacio/captura5.png"
+             alt="Formateig de baix nivell" loading="lazy">
+
+        <a class="tornar-index" href="#index">Tornar a l'índex</a>
     </section>
 
-    <section id="radiologia">
-        <h2>2. El disc de radiologia</h2>
+    <!-- APARTAT 2 -->
+    <section id="particions" class="panell apartat">
+        <h2>2. Particions · El disc de radiologia</h2>
+
+        <p>
+            Pràctica sobre sectors, blocs i una partició NTFS
+            amb clústers de 64 KiB.
+        </p>
 
         <h3>Preguntes sobre sectors i blocs</h3>
-        <figure>
-            <img src="img/radiologia/captura1.png"
-                 alt="Mida dels sectors">
-            <figcaption>Captura 1 · Sectors</figcaption>
-        </figure>
-
-        <figure>
-            <img src="img/radiologia/captura2.png"
-                 alt="Mida dels blocs ext4">
-            <figcaption>Captura 2 · Blocs ext4</figcaption>
-        </figure>
+        <img src="../img/radiologia/captura1.png"
+             alt="Sectors i blocs" loading="lazy">
 
         <h3>Nivell 0 · La meitat lliure del disc</h3>
-        <figure>
-            <img src="img/radiologia/captura3.png"
-                 alt="Particions del disc">
-            <figcaption>Captura 3 · Particions</figcaption>
-        </figure>
+        <img src="../img/radiologia/captura2.png"
+             alt="La meitat lliure del disc" loading="lazy">
 
-        <h3>Nivell 1 · Una partició NTFS amb clústers de 64 KiB</h3>
-        <figure>
-            <img src="img/radiologia/captura4.png"
-                 alt="Format NTFS i lsblk">
-            <figcaption>Captura 4 · Format NTFS</figcaption>
-        </figure>
+        <h3>Nivell 1 · Partició NTFS amb clústers de 64 KiB</h3>
+        <img src="../img/radiologia/captura3.png"
+             alt="Partició NTFS" loading="lazy">
 
-        <h3>Nivell 2 · Muntar a mà i comprovar el clúster</h3>
-        <figure>
-            <img src="img/radiologia/captura5.png"
-                 alt="Mida del clúster i espai">
-            <figcaption>Captura 5 · Mida del clúster</figcaption>
-        </figure>
+        <h3>Nivell 2 · Muntar i comprovar el clúster</h3>
+        <img src="../img/radiologia/captura4.png"
+             alt="Comprovació del clúster" loading="lazy">
 
         <h3>Nivell 3 · Muntatge definitiu amb /etc/fstab</h3>
-        <figure>
-            <img src="img/radiologia/captura6.png"
-                 alt="Comprovació del muntatge">
-            <figcaption>Captura 6 · Muntatge definitiu</figcaption>
-        </figure>
+        <img src="../img/radiologia/captura5.png"
+             alt="Muntatge amb fstab" loading="lazy">
 
         <h3>Nivell 4 · Reinici i prova del fitxer</h3>
-        <figure>
-            <img src="img/radiologia/captura7.png"
-                 alt="Comprovació després del reinici">
-            <figcaption>Captura 7 · Comprovació final</figcaption>
-        </figure>
+        <img src="../img/radiologia/captura6.png"
+             alt="Reinici i prova del fitxer" loading="lazy">
+
+        <img src="../img/radiologia/captura7.png"
+             alt="Comprovació final del disc de radiologia"
+             loading="lazy">
+
+        <a class="tornar-index" href="#index">Tornar a l'índex</a>
     </section>
 
-    <section id="copies">
+    <!-- APARTAT 3 -->
+    <section id="copies" class="panell apartat">
         <h2>3. Còpies de seguretat i automatització</h2>
 
+        <p>
+            Pràctica de còpies amb cp, rsync, dd i Déjà Dup,
+            i tasques programades amb cron i anacron.
+        </p>
+
         <h3>Nivell 0 · Preparar l'arxiu</h3>
-        <figure>
-            <img src="img/copies/captura1.png"
-                 alt="Preparació de l'arxiu">
-            <figcaption>Captura 1 · Preparació</figcaption>
-        </figure>
+        <img src="../img/copies/captura1.png"
+             alt="Preparació de l'arxiu" loading="lazy">
 
-        <h3>Sala 1 · cp</h3>
-        <figure>
-            <img src="img/copies/captura2.png"
-                 alt="Desastre i clau de la sala 1">
-            <figcaption>Captura 2 · Sala 1</figcaption>
-        </figure>
+        <h3>Sala 1 · Còpia amb cp</h3>
+        <img src="../img/copies/captura2.png"
+             alt="Còpia amb cp" loading="lazy">
 
-        <h3>Sala 2 · rsync</h3>
-        <figure>
-            <img src="img/copies/captura3.png"
-                 alt="Rsync i clau de la sala 2">
-            <figcaption>Captura 3 · Sala 2</figcaption>
-        </figure>
+        <h3>Sala 2 · Còpia amb rsync</h3>
+        <img src="../img/copies/captura3.png"
+             alt="Còpia amb rsync" loading="lazy">
 
-        <h3>Sala 3 · dd</h3>
-        <figure>
-            <img src="img/copies/captura4.png"
-                 alt="Hashes i clau de la sala 3">
-            <figcaption>Captura 4 · Sala 3</figcaption>
-        </figure>
+        <h3>Sala 3 · Còpia amb dd</h3>
+        <img src="../img/copies/captura4.png"
+             alt="Còpia amb dd" loading="lazy">
 
         <h3>Sala 4 · Déjà Dup</h3>
-        <figure>
-            <img src="img/copies/captura5.png"
-                 alt="Déjà Dup i clau de la sala 4">
-            <figcaption>Captura 5 · Sala 4</figcaption>
-        </figure>
+        <img src="../img/copies/captura5.png"
+             alt="Còpia amb Déjà Dup" loading="lazy">
 
-        <h3>Sala 5 · cron</h3>
-        <figure>
-            <img src="img/copies/captura6.png"
-                 alt="Registre de còpies i crontab">
-            <figcaption>Captura 6 · Sala 5</figcaption>
-        </figure>
+        <h3>Sala 5 · Tasques programades amb cron</h3>
+        <img src="../img/copies/captura6.png"
+             alt="Tasques amb cron" loading="lazy">
 
-        <h3>Sala 6 · anacron</h3>
-        <figure>
-            <img src="img/copies/captura7.png"
-                 alt="Informe final i frase secreta">
-            <figcaption>Captura 7 · Sala 6</figcaption>
-        </figure>
+        <h3>Sala 6 · Tasques programades amb anacron</h3>
+        <img src="../img/copies/captura7.png"
+             alt="Tasques amb anacron" loading="lazy">
+
+        <a class="tornar-index" href="#index">Tornar a l'índex</a>
     </section>
 
 </main>
 
-<footer>
+<footer class="peu">
     <p>Sistemes Informàtics · Sprint 2</p>
 </footer>
 
