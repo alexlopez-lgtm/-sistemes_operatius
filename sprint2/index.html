@@ -3,256 +3,177 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sprint 2 · Còpies de seguretat i automatització</title>
+    <title>Sprint 2 · Ubuntu</title>
     <link rel="stylesheet" href="../css/estils.css">
 </head>
 
-<body id="top">
+<body>
 
-<header class="hero">
-    <nav class="hero-nav">
-        <a href="../index.html">Portada</a>
-        <a href="../sprints.html">Índex de sprints</a>
-        <a href="../sprint1/index.html">Sprint 1</a>
-        <a href="https://github.com/" target="_blank" rel="noopener">
-            Codi a GitHub ↗
-        </a>
-    </nav>
-
-    <div class="hero-titol">
-        <p class="miguetes">
-            <a href="../index.html">Portada</a> /
-            <a href="../sprints.html">Índex de sprints</a> /
-            Sprint 2
-        </p>
-
-        <h1>Sprint 2 · Còpies de seguretat i automatització</h1>
-        <p class="subtitol">
-            Desenvolupament d'Aplicacions Multiplataforma ·
-            0483 – Sistemes Informàtics
-        </p>
-    </div>
+<header>
+    <h1>Sprint 2 · Ubuntu</h1>
+    <p>Particions, sistemes de fitxers i còpies de seguretat</p>
 </header>
 
-<main class="contenidor">
-    <section class="panell">
+<nav>
+    <h2>Índex</h2>
+    <ul>
+        <li><a href="#recuperacio">1. Recuperació de fitxers</a></li>
+        <li><a href="#radiologia">2. El disc de radiologia</a></li>
+        <li><a href="#copies">3. Còpies de seguretat i automatització</a></li>
+    </ul>
+</nav>
 
-        <h2>Índex d'apartats d'aquest sprint</h2>
+<main>
 
-        <table class="taula-apartats">
-            <thead>
-                <tr>
-                    <th>Núm.</th>
-                    <th>Apartat</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr><td>1</td><td><a href="#apartat1">Resum de les còpies de seguretat</a></td></tr>
-                <tr><td>2</td><td><a href="#apartat2">Preparació de l'arxiu</a></td></tr>
-                <tr><td>3</td><td><a href="#apartat3">Sala 1 · Còpia amb cp</a></td></tr>
-                <tr><td>4</td><td><a href="#apartat4">Sala 2 · Còpia amb rsync</a></td></tr>
-                <tr><td>5</td><td><a href="#apartat5">Sala 3 · Imatge amb dd</a></td></tr>
-                <tr><td>6</td><td><a href="#apartat6">Sala 4 · Déjà Dup</a></td></tr>
-                <tr><td>7</td><td><a href="#apartat7">Sala 5 · Còpia amb cron</a></td></tr>
-                <tr><td>8</td><td><a href="#apartat8">Sala 6 · Informe amb anacron</a></td></tr>
-            </tbody>
-        </table>
+    <section id="recuperacio">
+        <h2>1. Recuperació de fitxers després d'un formateig</h2>
 
-        <article class="apartat" id="apartat1">
-            <h2>1. Resum de les còpies de seguretat</h2>
-            <p>
-                Una còpia de seguretat permet recuperar dades perdudes,
-                danyades o eliminades. Ha d'estar separada de l'original
-                i s'ha de comprovar que es pot restaurar.
-            </p>
-            <p>
-                La còpia completa guarda totes les dades. La incremental
-                guarda els canvis des de l'última còpia i la diferencial
-                guarda els canvis des de l'última còpia completa.
-            </p>
-            <p>
-                La regla 3-2-1 recomana tenir tres còpies de les dades,
-                en dos suports diferents i una fora de l'edifici.
-                Un RAID no substitueix una còpia de seguretat.
-            </p>
-            <p>
-                També es diferencien les còpies de fitxers, les imatges
-                de disc i les instantànies. Les tasques es poden programar
-                amb cron o anacron.
-            </p>
-            <p><a href="#top">↑ Tornar a l'índex</a></p>
-        </article>
+        <h3>Resum · Els tres nivells de formateig</h3>
 
-        <article class="apartat" id="apartat2">
-            <h2>2. Nivell 0 · Preparar l'arxiu</h2>
-            <p>
-                Preparar un disc virtual d'1 GB a VirtualBox i crear dues
-                particions: una de 800 MB per a les còpies i una altra
-                amb l'espai restant per a la caixa forta.
-            </p>
-            <p>
-                Formatar les particions en ext4, configurar els punts de
-                muntatge a <code>/etc/fstab</code> i crear els scripts
-                <code>crea_sala.sh</code> i <code>desastre.sh</code>.
-            </p>
-            <p>
-                Comprovar que les particions estan muntades i que la sala
-                del joc s'ha preparat correctament.
-            </p>
-            <figure>
-                <img src="img/captura1.png"
-                     alt="Particions del disc muntades i preparació de la sala">
-                <figcaption>
-                    Captura 1 · Sortida de lsblk -f /dev/sdc i de
-                    ./crea_sala.sh.
-                </figcaption>
-            </figure>
-            <p><a href="#top">↑ Tornar a l'índex</a></p>
-        </article>
+        <h3>Preparació del disc i dels fitxers originals</h3>
+        <figure>
+            <img src="img/recuperacio/captura1.png"
+                 alt="Hashes dels fitxers originals">
+            <figcaption>Captura 1 · Fitxers originals</figcaption>
+        </figure>
 
-        <article class="apartat" id="apartat3">
-            <h2>3. Sala 1 · La còpia amb cp</h2>
-            <p>
-                Fer una còpia completa de la sala amb <code>cp</code>,
-                comprovar que existeix i provocar el primer desastre.
-            </p>
-            <p>
-                Recuperar la carpeta dels expedients des de la còpia
-                i llegir la clau de la sala 1.
-            </p>
-            <figure>
-                <img src="img/captura2.png"
-                     alt="Contingut de la sala després del desastre i clau 1">
-                <figcaption>
-                    Captura 2 · Sortida de ls ~/sala després del desastre
-                    i clau de la sala 1.
-                </figcaption>
-            </figure>
-            <p><a href="#top">↑ Tornar a l'índex</a></p>
-        </article>
+        <h3>Formateig d'alt nivell</h3>
+        <figure>
+            <img src="img/recuperacio/captura2.png"
+                 alt="Disc després del formateig">
+            <figcaption>Captura 2 · Disc després del formateig</figcaption>
+        </figure>
 
-        <article class="apartat" id="apartat4">
-            <h2>4. Sala 2 · La còpia amb rsync</h2>
-            <p>
-                Crear una còpia amb <code>rsync</code> i repetir-la per
-                comprovar que només es copien els fitxers que han canviat.
-            </p>
-            <p>
-                Després del desastre, provar l'opció
-                <code>--delete --dry-run</code> sense eliminar dades,
-                recuperar la clau i utilitzar una carpeta separada
-                per conservar els fitxers eliminats.
-            </p>
-            <figure>
-                <img src="img/captura3.png"
-                     alt="Simulació de rsync, clau 2 i fitxers eliminats">
-                <figcaption>
-                    Captura 3 · Sortida de --dry-run amb deleting
-                    fotos/clau2.txt, clau de la sala 2 i contingut
-                    de /mnt/copies/esborrats.
-                </figcaption>
-            </figure>
-            <p><a href="#top">↑ Tornar a l'índex</a></p>
-        </article>
+        <h3>Recuperació de fitxers amb photorec</h3>
+        <figure>
+            <img src="img/recuperacio/captura3.png"
+                 alt="Hashes dels fitxers recuperats">
+            <figcaption>Captura 3 · Fitxers recuperats</figcaption>
+        </figure>
 
-        <article class="apartat" id="apartat5">
-            <h2>5. Sala 3 · La imatge amb dd</h2>
-            <p>
-                Desmuntar la caixa forta i crear una imatge de la partició
-                amb <code>dd</code>. Comprovar que la imatge i la partició
-                tenen el mateix hash.
-            </p>
-            <p>
-                Després del desastre, restaurar la imatge a la partició,
-                tornar-la a muntar i recuperar la clau de la sala 3.
-            </p>
-            <figure>
-                <img src="img/captura4.png"
-                     alt="Hashes de la imatge, caixa buida i clau 3">
-                <figcaption>
-                    Captura 4 · Els dos hashes iguals, el llistat de
-                    /mnt/caixa amb només lost+found i la clau de la sala 3.
-                </figcaption>
-            </figure>
-            <p><a href="#top">↑ Tornar a l'índex</a></p>
-        </article>
+        <figure>
+            <img src="img/recuperacio/captura4.png"
+                 alt="Frase trobada dins del disc">
+            <figcaption>Captura 4 · Frase recuperada</figcaption>
+        </figure>
 
-        <article class="apartat" id="apartat6">
-            <h2>6. Sala 4 · Déjà Dup</h2>
-            <p>
-                Instal·lar Déjà Dup i configurar una còpia de la carpeta
-                <code>sala</code> a <code>/mnt/copies/dejadup</code>.
-            </p>
-            <p>
-                Fer una còpia completa, crear un fitxer nou i fer una
-                segona còpia incremental. Després del desastre, restaurar
-                el fitxer <code>clau4.txt</code> i comprovar-ne el contingut.
-            </p>
-            <figure>
-                <img src="img/captura5.png"
-                     alt="Déjà Dup amb les còpies o el fitxer recuperat i la clau 4">
-                <figcaption>
-                    Captura 5 · Finestra de Déjà Dup amb les dues còpies
-                    o el fitxer recuperat i la clau de la sala 4.
-                </figcaption>
-            </figure>
-            <p><a href="#top">↑ Tornar a l'índex</a></p>
-        </article>
-
-        <article class="apartat" id="apartat7">
-            <h2>7. Sala 5 · La còpia amb cron</h2>
-            <p>
-                Crear l'script <code>copia_nit.sh</code> per automatitzar
-                la còpia amb rsync i registrar-ne el resultat.
-            </p>
-            <p>
-                Programar la tasca cada minut per comprovar que funciona
-                sense un terminal obert. Després, configurar-la perquè
-                s'executi cada nit a les dues.
-            </p>
-            <figure>
-                <img src="img/captura6.png"
-                     alt="Registre de còpies amb la clau 5 i crontab final">
-                <figcaption>
-                    Captura 6 · Sortida de cat ~/copies.log amb la clau
-                    de la sala 5 i crontab -l final.
-                </figcaption>
-            </figure>
-            <p><a href="#top">↑ Tornar a l'índex</a></p>
-        </article>
-
-        <article class="apartat" id="apartat8">
-            <h2>8. Sala 6 · L'informe diari amb anacron</h2>
-            <p>
-                Instal·lar anacron i crear un script diari anomenat
-                <code>informe-sala</code> a <code>/etc/cron.daily</code>.
-            </p>
-            <p>
-                L'script genera un informe amb la data, el temps
-                d'activitat del sistema, l'espai disponible i la clau
-                de la sala 6.
-            </p>
-            <p>
-                Configurar el retard d'anacron, comprovar l'execució
-                després de reiniciar i consultar l'informe i la marca
-                de l'última execució.
-            </p>
-            <figure>
-                <img src="img/captura7.png"
-                     alt="Informe d'anacron, marca d'execució i frase secreta">
-                <figcaption>
-                    Captura 7 · Informe després de reiniciar, marca
-                    de cron.daily i frase secreta al terminal.
-                </figcaption>
-            </figure>
-            <p><a href="#top">↑ Tornar a l'índex</a></p>
-        </article>
-
+        <h3>Formateig de baix nivell</h3>
+        <figure>
+            <img src="img/recuperacio/captura5.png"
+                 alt="Disc esborrat amb zeros">
+            <figcaption>Captura 5 · Disc esborrat</figcaption>
+        </figure>
     </section>
+
+    <section id="radiologia">
+        <h2>2. El disc de radiologia</h2>
+
+        <h3>Preguntes sobre sectors i blocs</h3>
+        <figure>
+            <img src="img/radiologia/captura1.png"
+                 alt="Mida dels sectors">
+            <figcaption>Captura 1 · Sectors</figcaption>
+        </figure>
+
+        <figure>
+            <img src="img/radiologia/captura2.png"
+                 alt="Mida dels blocs ext4">
+            <figcaption>Captura 2 · Blocs ext4</figcaption>
+        </figure>
+
+        <h3>Nivell 0 · La meitat lliure del disc</h3>
+        <figure>
+            <img src="img/radiologia/captura3.png"
+                 alt="Particions del disc">
+            <figcaption>Captura 3 · Particions</figcaption>
+        </figure>
+
+        <h3>Nivell 1 · Una partició NTFS amb clústers de 64 KiB</h3>
+        <figure>
+            <img src="img/radiologia/captura4.png"
+                 alt="Format NTFS i lsblk">
+            <figcaption>Captura 4 · Format NTFS</figcaption>
+        </figure>
+
+        <h3>Nivell 2 · Muntar a mà i comprovar el clúster</h3>
+        <figure>
+            <img src="img/radiologia/captura5.png"
+                 alt="Mida del clúster i espai">
+            <figcaption>Captura 5 · Mida del clúster</figcaption>
+        </figure>
+
+        <h3>Nivell 3 · Muntatge definitiu amb /etc/fstab</h3>
+        <figure>
+            <img src="img/radiologia/captura6.png"
+                 alt="Comprovació del muntatge">
+            <figcaption>Captura 6 · Muntatge definitiu</figcaption>
+        </figure>
+
+        <h3>Nivell 4 · Reinici i prova del fitxer</h3>
+        <figure>
+            <img src="img/radiologia/captura7.png"
+                 alt="Comprovació després del reinici">
+            <figcaption>Captura 7 · Comprovació final</figcaption>
+        </figure>
+    </section>
+
+    <section id="copies">
+        <h2>3. Còpies de seguretat i automatització</h2>
+
+        <h3>Nivell 0 · Preparar l'arxiu</h3>
+        <figure>
+            <img src="img/copies/captura1.png"
+                 alt="Preparació de l'arxiu">
+            <figcaption>Captura 1 · Preparació</figcaption>
+        </figure>
+
+        <h3>Sala 1 · cp</h3>
+        <figure>
+            <img src="img/copies/captura2.png"
+                 alt="Desastre i clau de la sala 1">
+            <figcaption>Captura 2 · Sala 1</figcaption>
+        </figure>
+
+        <h3>Sala 2 · rsync</h3>
+        <figure>
+            <img src="img/copies/captura3.png"
+                 alt="Rsync i clau de la sala 2">
+            <figcaption>Captura 3 · Sala 2</figcaption>
+        </figure>
+
+        <h3>Sala 3 · dd</h3>
+        <figure>
+            <img src="img/copies/captura4.png"
+                 alt="Hashes i clau de la sala 3">
+            <figcaption>Captura 4 · Sala 3</figcaption>
+        </figure>
+
+        <h3>Sala 4 · Déjà Dup</h3>
+        <figure>
+            <img src="img/copies/captura5.png"
+                 alt="Déjà Dup i clau de la sala 4">
+            <figcaption>Captura 5 · Sala 4</figcaption>
+        </figure>
+
+        <h3>Sala 5 · cron</h3>
+        <figure>
+            <img src="img/copies/captura6.png"
+                 alt="Registre de còpies i crontab">
+            <figcaption>Captura 6 · Sala 5</figcaption>
+        </figure>
+
+        <h3>Sala 6 · anacron</h3>
+        <figure>
+            <img src="img/copies/captura7.png"
+                 alt="Informe final i frase secreta">
+            <figcaption>Captura 7 · Sala 6</figcaption>
+        </figure>
+    </section>
+
 </main>
 
-<footer class="peu">
-    <p class="autoria">Sprint 2 · Sistemes Informàtics</p>
+<footer>
+    <p>Sistemes Informàtics · Sprint 2</p>
 </footer>
 
 </body>
