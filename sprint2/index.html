@@ -6,23 +6,18 @@
     <title>Sprint 2 · Sistemes Informàtics</title>
     <link rel="stylesheet" href="../css/estils.css">
 </head>
-
 <body>
 
 <header class="hero">
-    <div class="contenidor">
-        <nav class="hero-nav">
-            <a href="../index.html">Inici</a>
-            <a href="../windows.html">Windows</a>
-            <a href="../sprint1/index.html">Sprint 1</a>
-            <a href="index.html">Sprint 2</a>
-        </nav>
+    <nav class="hero-nav">
+        <a href="../index.html">Inici</a>
+        <a href="../windows.html">Windows</a>
+        <a href="../sprint1/index.html">Sprint 1</a>
+        <a href="index.html">Sprint 2</a>
+    </nav>
 
-        <h1 class="hero-titol">Sprint 2 · Ubuntu</h1>
-        <p class="subtitol">
-            Particions, recuperació de fitxers i còpies de seguretat
-        </p>
-    </div>
+    <h1 class="hero-titol">Sprint 2 · Ubuntu</h1>
+    <p class="subtitol">Recuperació, particions i còpies de seguretat</p>
 </header>
 
 <main class="contenidor">
@@ -40,140 +35,94 @@
             <tbody>
                 <tr>
                     <td>1</td>
-                    <td><a href="#recuperacio">
-                        Recuperació de fitxers
-                    </a></td>
+                    <td><a href="#apartat1">Recuperació de fitxers</a></td>
                 </tr>
                 <tr>
                     <td>2</td>
-                    <td><a href="#particions">
-                        Particions · El disc de radiologia
-                    </a></td>
+                    <td><a href="#apartat2">Particions del disc de radiologia</a></td>
                 </tr>
                 <tr>
                     <td>3</td>
-                    <td><a href="#copies">
-                        Còpies de seguretat i automatització
-                    </a></td>
+                    <td><a href="#apartat3">Còpies de seguretat i automatització</a></td>
                 </tr>
             </tbody>
         </table>
     </section>
 
-    <!-- APARTAT 1 -->
-    <section id="recuperacio" class="panell apartat">
-        <h2>1. Recuperació de fitxers després d'un formateig</h2>
-
-        <p>
-            Pràctica de recuperació de fitxers després d'un
-            formateig d'alt i baix nivell amb PhotoRec.
-        </p>
+    <section id="apartat1" class="apartat">
+        <h2>Recuperació de fitxers</h2>
+        <p>Pràctica sobre els nivells de formateig i la recuperació de fitxers amb PhotoRec.</p>
 
         <h3>Els tres nivells de formateig</h3>
+        <img src="../img/recuperacio/captura1.png" alt="Nivells de formateig">
 
         <h3>Preparació del disc i dels fitxers originals</h3>
-        <img src="../img/recuperacio/captura1.png"
-             alt="Preparació del disc i dels fitxers originals"
-             loading="lazy">
+        <img src="../img/recuperacio/captura2.png" alt="Preparació del disc">
 
         <h3>Formateig d'alt nivell</h3>
-        <img src="../img/recuperacio/captura2.png"
-             alt="Formateig d'alt nivell" loading="lazy">
+        <img src="../img/recuperacio/captura3.png" alt="Formateig d'alt nivell">
 
         <h3>Recuperació de fitxers amb PhotoRec</h3>
-        <img src="../img/recuperacio/captura3.png"
-             alt="Recuperació de fitxers amb PhotoRec"
-             loading="lazy">
-
-        <h3>Comprovació dels fitxers recuperats</h3>
-        <img src="../img/recuperacio/captura4.png"
-             alt="Fitxers recuperats" loading="lazy">
+        <img src="../img/recuperacio/captura4.png" alt="Recuperació amb PhotoRec">
 
         <h3>Formateig de baix nivell</h3>
-        <img src="../img/recuperacio/captura5.png"
-             alt="Formateig de baix nivell" loading="lazy">
+        <img src="../img/recuperacio/captura5.png" alt="Formateig de baix nivell">
 
-        <a class="tornar-index" href="#index">Tornar a l'índex</a>
+        <a class="tornar-index" href="#">Tornar a l'inici</a>
     </section>
 
-    <!-- APARTAT 2 -->
-    <section id="particions" class="panell apartat">
-        <h2>2. Particions · El disc de radiologia</h2>
-
-        <p>
-            Pràctica sobre sectors, blocs i una partició NTFS
-            amb clústers de 64 KiB.
-        </p>
+    <section id="apartat2" class="apartat">
+        <h2>Particions del disc de radiologia</h2>
+        <p>Pràctica de particionament, muntatge i comprovació del disc.</p>
 
         <h3>Preguntes sobre sectors i blocs</h3>
-        <img src="../img/radiologia/captura1.png"
-             alt="Sectors i blocs" loading="lazy">
+        <img src="../img/radiologia/captura1.png" alt="Sectors i blocs">
 
         <h3>Nivell 0 · La meitat lliure del disc</h3>
-        <img src="../img/radiologia/captura2.png"
-             alt="La meitat lliure del disc" loading="lazy">
+        <img src="../img/radiologia/captura2.png" alt="Nivell 0">
 
         <h3>Nivell 1 · Partició NTFS amb clústers de 64 KiB</h3>
-        <img src="../img/radiologia/captura3.png"
-             alt="Partició NTFS" loading="lazy">
+        <img src="../img/radiologia/captura3.png" alt="Nivell 1">
 
         <h3>Nivell 2 · Muntar i comprovar el clúster</h3>
-        <img src="../img/radiologia/captura4.png"
-             alt="Comprovació del clúster" loading="lazy">
+        <img src="../img/radiologia/captura4.png" alt="Nivell 2">
 
         <h3>Nivell 3 · Muntatge definitiu amb /etc/fstab</h3>
-        <img src="../img/radiologia/captura5.png"
-             alt="Muntatge amb fstab" loading="lazy">
+        <img src="../img/radiologia/captura5.png" alt="Nivell 3">
 
         <h3>Nivell 4 · Reinici i prova del fitxer</h3>
-        <img src="../img/radiologia/captura6.png"
-             alt="Reinici i prova del fitxer" loading="lazy">
+        <img src="../img/radiologia/captura6.png" alt="Nivell 4">
+        <img src="../img/radiologia/captura7.png" alt="Comprovació final">
 
-        <img src="../img/radiologia/captura7.png"
-             alt="Comprovació final del disc de radiologia"
-             loading="lazy">
-
-        <a class="tornar-index" href="#index">Tornar a l'índex</a>
+        <a class="tornar-index" href="#">Tornar a l'inici</a>
     </section>
 
-    <!-- APARTAT 3 -->
-    <section id="copies" class="panell apartat">
-        <h2>3. Còpies de seguretat i automatització</h2>
-
-        <p>
-            Pràctica de còpies amb cp, rsync, dd i Déjà Dup,
-            i tasques programades amb cron i anacron.
-        </p>
+    <section id="apartat3" class="apartat">
+        <h2>Còpies de seguretat i automatització</h2>
+        <p>Pràctica de còpies de seguretat amb diferents eines i tasques programades.</p>
 
         <h3>Nivell 0 · Preparar l'arxiu</h3>
-        <img src="../img/copies/captura1.png"
-             alt="Preparació de l'arxiu" loading="lazy">
+        <img src="../img/copies/captura1.png" alt="Preparació de l'arxiu">
 
         <h3>Sala 1 · Còpia amb cp</h3>
-        <img src="../img/copies/captura2.png"
-             alt="Còpia amb cp" loading="lazy">
+        <img src="../img/copies/captura2.png" alt="Còpia amb cp">
 
         <h3>Sala 2 · Còpia amb rsync</h3>
-        <img src="../img/copies/captura3.png"
-             alt="Còpia amb rsync" loading="lazy">
+        <img src="../img/copies/captura3.png" alt="Còpia amb rsync">
 
         <h3>Sala 3 · Còpia amb dd</h3>
-        <img src="../img/copies/captura4.png"
-             alt="Còpia amb dd" loading="lazy">
+        <img src="../img/copies/captura4.png" alt="Còpia amb dd">
 
         <h3>Sala 4 · Déjà Dup</h3>
-        <img src="../img/copies/captura5.png"
-             alt="Còpia amb Déjà Dup" loading="lazy">
+        <img src="../img/copies/captura5.png" alt="Déjà Dup">
 
         <h3>Sala 5 · Tasques programades amb cron</h3>
-        <img src="../img/copies/captura6.png"
-             alt="Tasques amb cron" loading="lazy">
+        <img src="../img/copies/captura6.png" alt="Tasques amb cron">
 
         <h3>Sala 6 · Tasques programades amb anacron</h3>
-        <img src="../img/copies/captura7.png"
-             alt="Tasques amb anacron" loading="lazy">
+        <img src="../img/copies/captura7.png" alt="Tasques amb anacron">
 
-        <a class="tornar-index" href="#index">Tornar a l'índex</a>
+        <a class="tornar-index" href="#">Tornar a l'inici</a>
     </section>
 
 </main>
