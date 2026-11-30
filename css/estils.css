@@ -402,3 +402,4 @@ footer.peu .autoria strong {
 .enllacos-tetris { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; margin-top: 20px; }
 .enllacos-tetris .boton-documento { font-size: 1rem; padding: 12px 26px; margin: 8px 0 0; }
 @media (max-width: 480px) { .panell { padding: 22px 14px; } .tetris-marc { padding: 10px; } .tetris-info { font-size: .75rem; } }
+
