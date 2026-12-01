@@ -8,203 +8,370 @@
     <link rel="stylesheet" href="../css/estils.css">
 </head>
 
-<body>
+<body id="top">
 
 <header class="hero">
     <nav class="hero-nav">
         <a href="../index.html">Portada</a>
+        <a href="../sprints.html">Índex de sprints</a>
         <a href="../windows.html">Windows</a>
-        <a href="../sprint1/index.html">Sprint 1</a>
-        <a href="index.html">Sprint 2</a>
+        <a href="https://github.com/alexlopez-lgtm" target="_blank" rel="noopener">Codi a GitHub ↗</a>
     </nav>
 
     <div class="hero-titol">
-        <p class="miguetes">Portada / Ubuntu / Sprint 2</p>
-        <h1>Sprint 2 · Ubuntu</h1>
-        <p class="subtitol">
-            Còpies de seguretat, recuperació, sistemes de fitxers i processos
+        <p class="miguetes">
+            <a href="../index.html">Portada</a> /
+            <a href="../sprints.html">Índex de sprints</a> /
+            Sprint 2
         </p>
+
+        <h1>Sprint 2 · Ubuntu</h1>
+        <p class="subtitol">Recuperació, particions, còpies de seguretat i processos</p>
     </div>
 </header>
 
 <main class="contenidor">
-<div class="panell">
+<section class="panell">
 
-    <section id="index-apartats">
-        <h2>Índex d'apartats</h2>
+    <h2>Índex d'apartats d'aquest sprint</h2>
 
-        <table class="taula-apartats">
-            <thead>
-                <tr>
-                    <th>#</th>
-                    <th>Apartat</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>1</td>
-                    <td><a href="#apartat1">Còpies de seguretat i automatització</a></td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td><a href="#apartat2">Recuperació de fitxers</a></td>
-                </tr>
-                <tr>
-                    <td>3</td>
-                    <td><a href="#apartat3">El disc de radiologia</a></td>
-                </tr>
-                <tr>
-                    <td>4</td>
-                    <td><a href="#apartat4">Gestió de processos</a></td>
-                </tr>
-            </tbody>
-        </table>
-    </section>
+    <table class="taula-apartats">
+        <thead>
+            <tr>
+                <th>Núm.</th>
+                <th>Apartat</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td><a href="#apartat1">Recuperació de fitxers</a></td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td><a href="#apartat2">El disc de radiologia</a></td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td><a href="#apartat3">Còpies de seguretat i automatització</a></td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td><a href="#apartat4">Gestió de processos</a></td>
+            </tr>
+        </tbody>
+    </table>
 
-    <article id="apartat1" class="apartat">
-        <h2>1. Còpies de seguretat i automatització</h2>
 
-        <p>En aquest treball practiquem diferents mètodes de còpia de seguretat i recuperació de dades a Ubuntu, així com la programació de tasques automàtiques.</p>
+    <!-- APARTAT 1 -->
 
-        <h3>Sala 1 · Còpia amb cp</h3>
-        <p>Realitzem una còpia dels fitxers i comprovem que es poden recuperar.</p>
-        <img src="../img/Captura de pantalla de 2026-11-30 12-07-42.png" alt="Còpia amb cp">
+    <article class="apartat" id="apartat1">
 
-        <h3>Sala 2 · Còpia amb rsync</h3>
-        <p>Sincronitzem els fitxers i recuperem les dades eliminades.</p>
-        <img src="../img/Captura de pantalla de 2026-11-30 12-10-26.png" alt="Còpia amb rsync">
+        <h2>1. Recuperació de fitxers</h2>
 
-        <h3>Sala 3 · Imatge amb dd</h3>
-        <p>Creem una imatge de la partició i comprovem la integritat de la còpia.</p>
-        <img src="../img/Captura de pantalla de 2026-11-30 12-12-06.png" alt="Còpia amb dd">
+        <p>
+            En aquesta pràctica hem comprovat que formatar un disc no
+            sempre significa eliminar definitivament els fitxers.
+            Hem creat un disc virtual, hi hem guardat diferents fitxers
+            i després hem intentat recuperar-los amb PhotoRec.
+        </p>
 
-        <h3>Sala 4 · Déjà Dup</h3>
-        <p>Utilitzem l'eina gràfica per fer i restaurar còpies de seguretat.</p>
-        <img src="../img/Captura de pantalla de 2026-11-30 12-15-25.png" alt="Còpia amb Déjà Dup">
+        <h3>1.1 Els tres nivells de formateig</h3>
 
-        <h3>Sala 5 · Tasques programades amb cron</h3>
-        <p>Configurem una tasca per executar les còpies automàticament.</p>
-        <img src="../img/Captura de pantalla de 2026-11-30 12-48-28.png" alt="Programació amb cron">
+        <p>
+            Hem estudiat els tres tipus de formateig: d'alt nivell,
+            que crea un sistema de fitxers; de nivell mitjà, que
+            modifica la taula de particions; i de baix nivell,
+            que elimina les dades del disc.
+        </p>
 
-        <h3>Sala 6 · Tasques programades amb anacron</h3>
-        <p>Configurem un informe diari i comprovem el resultat.</p>
-        <img src="../img/Captura de pantalla de 2026-11-30 13-05-26.png" alt="Programació amb anacron">
+        <img src="../img/Captura de pantalla de 2026-10-27 19-24-27.png"
+             alt="Els tres nivells de formateig">
 
-        <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+        <h3>1.2 Preparació del disc i dels fitxers originals</h3>
+
+        <p>
+            Hem instal·lat PhotoRec i creat una carpeta de pràctiques.
+            Després hem preparat una fotografia, un PDF i un fitxer
+            de text. També hem creat un disc virtual de 200 MB
+            per fer les proves.
+        </p>
+
+        <img src="../img/Captura de pantalla de 2026-10-27 19-29-55.png"
+             alt="Preparació del disc i dels fitxers originals">
+
+        <h3>1.3 Formateig d'alt nivell</h3>
+
+        <p>
+            Hem formatat el disc virtual amb ext4, hi hem copiat
+            els tres fitxers i hem calculat els seus hashes SHA-256
+            per poder comprovar més endavant si s'han recuperat
+            correctament.
+        </p>
+
+        <img src="../img/Captura de pantalla de 2026-10-27 19-32-45.png"
+             alt="Formateig d'alt nivell">
+
+        <h3>1.4 Recuperació amb PhotoRec</h3>
+
+        <p>
+            Després de formatar el disc, hem utilitzat PhotoRec
+            per intentar recuperar la fotografia i el PDF.
+            També hem comprovat els hashes dels fitxers recuperats
+            i hem buscat una paraula del fitxer de text original.
+        </p>
+
+        <img src="../img/Captura de pantalla de 2026-10-27 19-34-50.png"
+             alt="Recuperació amb PhotoRec">
+
+        <h3>1.5 Formateig de baix nivell</h3>
+
+        <p>
+            Finalment, hem omplert el disc virtual amb zeros
+            per eliminar les dades. Després hem comprovat que
+            ja no es podien recuperar els fitxers.
+        </p>
+
+        <img src="../img/Captura de pantalla de 2026-10-27 19-35-02.png"
+             alt="Formateig de baix nivell">
+
+        <p class="tornar-index">
+            <a href="#top">↑ Tornar a l'índex</a>
+        </p>
+
     </article>
 
-    <article id="apartat2" class="apartat">
-        <h2>2. Recuperació de fitxers</h2>
 
-        <p>En aquesta pràctica treballem els nivells de formatatge i la recuperació de fitxers amb PhotoRec.</p>
+    <!-- APARTAT 2 -->
 
-        <h3>Els tres nivells de formateig</h3>
-        <p>Identifiquem els diferents nivells de formatatge del disc.</p>
-        <img src="../img/Captura de pantalla de 2026-10-27 19-24-27.png" alt="Els tres nivells de formateig">
+    <article class="apartat" id="apartat2">
 
-        <h3>Preparació del disc i dels fitxers originals</h3>
-        <p>Preparem el disc i els fitxers que utilitzarem a la pràctica.</p>
-        <img src="../img/Captura de pantalla de 2026-10-27 19-29-55.png" alt="Preparació del disc">
+        <h2>2. El disc de radiologia</h2>
 
-        <h3>Formateig d'alt nivell</h3>
-        <p>Realitzem el formatatge i comprovem el resultat.</p>
-        <img src="../img/Captura de pantalla de 2026-10-27 19-32-45.png" alt="Formateig d'alt nivell">
+        <p>
+            En aquesta pràctica hem treballat amb un disc de 2 GiB.
+            L'objectiu ha estat crear una partició NTFS amb clústers
+            de 64 KiB, muntar-la a Ubuntu i comprovar com ocupa
+            l'espai un fitxer petit.
+        </p>
 
-        <h3>Recuperació amb PhotoRec</h3>
-        <p>Utilitzem PhotoRec per recuperar els fitxers del disc.</p>
-        <img src="../img/Captura de pantalla de 2026-10-27 19-34-50.png" alt="Recuperació amb PhotoRec">
+        <h3>2.1 Preguntes sobre sectors i blocs</h3>
 
-        <h3>Formateig de baix nivell</h3>
-        <p>Comprovem els efectes del formatatge de baix nivell.</p>
-        <img src="../img/Captura de pantalla de 2026-10-27 19-35-02.png" alt="Formateig de baix nivell">
+        <p>
+            Hem consultat la mida dels sectors del disc i dels blocs
+            de la partició ext4. També hem estudiat la diferència
+            entre un sector i un bloc i hem calculat l'espai que
+            ocupa un fitxer de 3000 bytes.
+        </p>
 
-        <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+        <img src="../img/Captura de pantalla de 2026-10-27 20-05-34.png"
+             alt="Sectors i blocs">
+
+        <h3>2.2 Nivell 0 · La meitat lliure del disc</h3>
+
+        <p>
+            Hem comprovat les particions del disc /dev/sdb
+            i hem revisat l'espai que quedava lliure per crear
+            la segona partició.
+        </p>
+
+        <img src="../img/Captura de pantalla de 2026-10-27 20-10-28.png"
+             alt="La meitat lliure del disc">
+
+        <h3>2.3 Nivell 1 · Partició NTFS</h3>
+
+        <p>
+            Hem creat la segona partició del disc i l'hem formatat
+            amb NTFS, configurant una mida de clúster de 64 KiB.
+        </p>
+
+        <img src="../img/Captura de pantalla de 2026-10-27 20-20-27.png"
+             alt="Partició NTFS">
+
+        <h3>2.4 Nivell 2 · Muntatge i comprovació</h3>
+
+        <p>
+            Hem creat la carpeta de muntatge i hem muntat la partició.
+            Després hem comprovat que el sistema de fitxers era NTFS
+            i que la mida dels clústers era la correcta.
+        </p>
+
+        <img src="../img/Captura de pantalla de 2026-10-27 20-22-02.png"
+             alt="Muntatge i comprovació">
+
+        <h3>2.5 Nivell 3 · Muntatge amb /etc/fstab</h3>
+
+        <p>
+            Hem modificat el fitxer /etc/fstab per configurar
+            el muntatge automàtic de la partició quan s'inicia
+            l'ordinador.
+        </p>
+
+        <img src="../img/Captura de pantalla de 2026-10-27 20-23-33.png"
+             alt="Muntatge amb fstab">
+
+        <h3>2.6 Nivell 4 · Reinici i comprovació</h3>
+
+        <p>
+            Hem reiniciat Ubuntu per comprovar que la partició
+            es muntava automàticament i que continuava funcionant
+            correctament.
+        </p>
+
+        <img src="../img/Captura de pantalla de 2026-10-27 20-24-24.png"
+             alt="Reinici i comprovació">
+
+        <h3>2.7 Comprovació final</h3>
+
+        <p>
+            Per acabar, hem comprovat l'espai ocupat per un fitxer
+            de 3000 bytes a les particions ext4 i NTFS i hem comparat
+            els resultats.
+        </p>
+
+        <img src="../img/Captura de pantalla de 2026-10-27 20-25-05.png"
+             alt="Comprovació final">
+
+        <p class="tornar-index">
+            <a href="#top">↑ Tornar a l'índex</a>
+        </p>
+
     </article>
 
-    <article id="apartat3" class="apartat">
-        <h2>3. El disc de radiologia</h2>
 
-        <p>En aquest treball preparem les particions del disc i comprovem les característiques dels sistemes de fitxers.</p>
+    <!-- APARTAT 3 -->
 
-        <h3>Sectors i blocs</h3>
-        <p>Comprovem la mida dels sectors i dels blocs del disc.</p>
-        <img src="../img/Captura de pantalla de 2026-12-01 11-37-53.png" alt="Sectors i blocs">
+    <article class="apartat" id="apartat3">
 
-        <h3>Nivell 0 · La meitat lliure del disc</h3>
-        <p>Preparem l'espai lliure del disc per crear les particions.</p>
-        <img src="../img/Captura de pantalla de 2026-12-01 11-53-19.png" alt="Espai lliure del disc">
+        <h2>3. Còpies de seguretat i automatització</h2>
 
-        <h3>Nivell 1 · Partició NTFS</h3>
-        <p>Creem la partició NTFS amb clústers de 64 KiB.</p>
-        <img src="../img/Captura de pantalla de 2026-12-01 11-55-49.png" alt="Partició NTFS">
+        <p>
+            En aquesta pràctica hem après a crear i recuperar còpies
+            de seguretat amb diferents eines. També hem treballat
+            amb tasques automàtiques utilitzant cron i anacron.
+        </p>
 
-        <h3>Nivell 2 · Muntatge i comprovació</h3>
-        <p>Muntem la partició i comprovem la mida del clúster.</p>
-        <img src="../img/Captura de pantalla de 2026-12-01 11-57-18.png" alt="Muntatge i comprovació">
+        <h3>3.1 Preparació de l'arxiu</h3>
 
-        <h3>Nivell 3 · Muntatge amb /etc/fstab</h3>
-        <p>Configurem el muntatge permanent de les particions.</p>
-        <img src="../img/Captura de pantalla de 2026-12-01 12-06-10.png" alt="Configuració de fstab">
+        <p>
+            Hem afegit un disc virtual d'1 GB i l'hem dividit
+            en dues particions: una per guardar les còpies
+            i una altra com a caixa forta. Després hem preparat
+            les carpetes i els scripts de la pràctica.
+        </p>
 
-        <h3>Nivell 4 · Reinici i comprovació</h3>
-        <p>Reiniciem el sistema i comprovem el muntatge.</p>
-        <img src="../img/Captura de pantalla de 2026-12-01 12-08-08.png" alt="Reinici i comprovació">
+        <img src="../img/Captura de pantalla de 2026-10-27 20-27-02.png"
+             alt="Preparació de l'arxiu">
 
-        <h3>Comprovació final</h3>
-        <p>Verifiquem el resultat final de les particions.</p>
-        <img src="../img/Captura de pantalla de 2026-12-01 12-32-29.png" alt="Comprovació final">
+        <h3>3.2 Còpia de seguretat amb cp</h3>
 
-        <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+        <p>
+            Hem utilitzat l'ordre cp per copiar una carpeta sencera.
+            Després hem provocat la desaparició dels expedients
+            i hem recuperat la primera clau a partir de la còpia.
+        </p>
+
+        <img src="../img/Captura de pantalla de 2026-10-27 20-27-33.png"
+             alt="Còpia de seguretat amb cp">
+
+        <h3>3.3 Còpia de seguretat amb rsync</h3>
+
+        <p>
+            Hem utilitzat rsync per sincronitzar carpetes i copiar
+            només els fitxers que havien canviat. També hem comprovat
+            el funcionament de les opcions --delete i --dry-run.
+        </p>
+
+        <img src="../img/Captura de pantalla de 2026-10-27 20-27-52.png"
+             alt="Còpia de seguretat amb rsync">
+
+        <h3>3.4 Imatge de disc amb dd</h3>
+
+        <p>
+            Hem treballat amb dd per crear una imatge del disc
+            i poder recuperar les dades desades a la caixa forta
+            després del desastre.
+        </p>
+
+        <img src="../img/Captura de pantalla de 2026-10-27 20-28-00.png"
+             alt="Imatge de disc amb dd">
+
+        <p class="tornar-index">
+            <a href="#top">↑ Tornar a l'índex</a>
+        </p>
+
     </article>
 
-    <article id="apartat4" class="apartat">
+
+    <!-- APARTAT 4 -->
+
+    <article class="apartat" id="apartat4">
+
         <h2>4. Gestió de processos</h2>
 
-        <p>En aquesta pràctica identifiquem processos, comprovem el consum de recursos i treballem amb els seus identificadors i estats.</p>
+        <p>
+            En aquesta pràctica hem administrat un servidor Ubuntu
+                que funcionava lentament. Hem après a consultar
+            els processos, identificar els que consumeixen més
+            recursos i controlar-ne l'execució.
+        </p>
 
-        <h3>Captura 1 · Execució dels processos</h3>
-        <p>Executem l'script de prova i comprovem els fitxers del directori.</p>
-        <img src="../img/Captura de pantalla de 2026-11-12 13-20-17.png">
+        <h3>4.1 Teoria dels processos</h3>
 
-        <h3>Captura 2 · Arbre de processos</h3>
-        <p>Consultem l'arbre de processos amb pstree.</p>
-        <img src="../img/Captura de pantalla de 2026-11-12 13-24-42.png">
-        <img src="../img/Captura de pantalla de 2026-11-12 13-26-17.png">
+        <p>
+            Hem estudiat què és un procés i la diferència entre
+            un programa i un procés. També hem après què són
+            el PID i el PPID, els estats dels processos,
+            el primer pla i el segon pla.
+        </p>
 
-        <h3>Captura 3 · Consum de CPU</h3>
-        <p>Observem els processos ordenats segons el consum de CPU.</p>
-        <img src="../img/Captura de pantalla de 2026-11-12 13-37-53.png" alt="Consum de CPU">
+        <h3>4.2 Ordres per gestionar processos</h3>
 
-        <h3>Captura 4 · Identificació dels processos</h3>
-        <p>Consultem els processos i els seus identificadors.</p>
-        <img src="../img/Captura de pantalla de 2026-11-12 13-40-16.png" alt="Identificació dels processos">
+        <p>
+            Hem treballat amb ordres com ps, top, pstree, jobs,
+            fg, bg i kill per consultar els processos, veure
+            la seva relació i controlar-ne l'execució.
+        </p>
 
-        <h3>Captura 5 · Processos i procés pare</h3>
-        <p>Comprovem la relació entre els processos i els seus processos pare.</p>
-        <img src="../img/Captura de pantalla de 2026-11-12 13-47-30.png" alt="Processos i procés pare">
+        <h3>4.3 Identificació dels processos</h3>
 
-        <h3>Captura 6 · Estat dels processos</h3>
-        <p>Consultem l'estat dels processos en execució.</p>
-        <img src="../img/Captura de pantalla de 2026-11-12 14-16-16.png" alt="Estat dels processos">
-        <img src="../img/Captura de pantalla de 2026-11-12 14-25-54.png" alt="Estat dels processos">
+        <p>
+            Hem iniciat la missió comprovant els processos
+            del servidor i observant-ne l'arbre amb pstree.
+            Després hem utilitzat top i ps per identificar
+            els processos que consumien més recursos.
+        </p>
 
+        <h3>4.4 Gestió de la descàrrega</h3>
 
-        <h3>Captura 7 · Seguiment dels processos</h3>
-        <p>Observem els processos mentre s'executen.</p>
-        <img src="../img/Captura de pantalla de 2026-11-12 14-25-18.png" alt="Seguiment dels processos">
+        <p>
+            Hem treballat amb una descàrrega en primer pla
+            i segon pla. També hem practicat com aturar-la,
+            reprendre-la i modificar-ne la prioritat amb
+            les ordres corresponents.
+        </p>
 
-        <h3>Captura 8 · Comprovació final</h3>
-        <p>Comprovem l'arbre de processos al final de l'activitat.</p>
-        <img src="../img/Captura de pantalla de 2026-11-13 12-45-38.png" alt="Comprovació final">
+        <h3>4.5 Finalització de la missió</h3>
 
-        <p class="tornar-index"><a href="#index-apartats">↑ Tornar a l'índex</a></p>
+        <p>
+            Per acabar, hem identificat els processos que
+            no havien d'estar en funcionament i els hem
+            finalitzat. Hem comprovat que la missió havia
+            acabat correctament i que no quedaven processos
+            de la pràctica actius.
+        </p>
+
+        <p class="tornar-index">
+            <a href="#top">↑ Tornar a l'índex</a>
+        </p>
+
     </article>
 
-</div>
+</section>
 </main>
 
 <footer class="peu">
-    <p>Sprint 2 · Sistemes Informàtics</p>
+    <p class="autoria">Sistemes Operatius · Sprint 2</p>
 </footer>
 
 </body>
